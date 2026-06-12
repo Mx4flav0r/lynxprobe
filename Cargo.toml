@@ -1,0 +1,44 @@
+[package]
+name = "lynxprobe"
+version = "0.2.0"
+edition = "2021"
+authors = ["Cinelynx Team"]
+description = "Fast Rust media inspector — ffprobe-speed codec/HDR/Dolby Vision analysis and subtitle extraction in one binary"
+license = "MIT"
+repository = "https://github.com/cinelynx/cinelynxsub"
+keywords = ["subtitle", "mkv", "pgs", "extraction", "cinelynx"]
+categories = ["multimedia", "command-line-utilities"]
+
+[dependencies]
+# CLI argument parsing
+clap = { version = "4", features = ["derive"] }
+
+# MKV/Matroska parsing
+matroska = "0.23"
+
+# MP4 parsing
+mp4 = "0.14"
+
+# Error handling
+anyhow = "1"
+thiserror = "1"
+
+# Serialization (for JSON output)
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Binary data handling
+byteorder = "1"
+
+# Progress indication
+indicatif = "0.17"
+
+# Logging
+log = "0.4"
+env_logger = "0.11"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
